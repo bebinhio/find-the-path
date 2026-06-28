@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #quiz-wrap {
+        margin: 2rem auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-rows: repeat({{gridRows}}, 5rem); /* Create rows */
+      grid-template-columns: repeat({{gridCols}}, 5rem); /* Create columns */
+      gap: 0; /* No gap between cells */
+      max-width: calc(5rem * {{gridCols}}); /* Constrain width based on number of columns */
+      max-height: calc(5rem * {{gridRows}}); /* Constrain height based on number of rows */
+      border: 3px solid #57362a; /* Outer border */
+    }
+    .grid div {
+      border: 1px solid #57362a; /* Border for each cell */
+      width: 5rem;
+      height: 5rem;
+    }
+    .start-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .start-item svg {
+        width: 60px;
+        height: 60px;
+    }
+    .moves {
+        display: flex;
+    }
+    .moves svg {
+      width: 60px;
+      height: 60px;
+    }
+    .right-arrow {
+        transform: rotate(-90deg);
+    }
+    .left-arrow {
+        transform: rotate(90deg);
+    }
+    .up-arrow {
+        transform: rotate(180deg);
+    }
+    .hidden-button {
+      display: none; /* Hide this class for the PDF generation */
+    }
+    #solution-block {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #solution-block svg {
+      display: none;
+    }
+    #solution-block.solution svg {
+      display: block;
+    }
+  </style>
+</head>
+<body id="quiz-wrap" class="quiz-{{quizIndex}}">
+  <div class="grid">
+    {{gridContent}} <!-- Dynamically generated grid with the object -->
+  </div>
+  <div class="moves">
+    <!-- Render the moves as arrows -->
+    {{moves}}
+  </div>
+  <button id="toggleSolution" class="hidden-button">Show/Hide Solution</button>
+  <script>
+    document.getElementById("toggleSolution").addEventListener("click", function() {
+      const solutionBlock = document.getElementById('solution-block');
+      if (solutionBlock) {
+        solutionBlock.classList.toggle('solution');
+      }
+    });
+  </script>
+</body>
+</html>
