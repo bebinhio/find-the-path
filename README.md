@@ -1,45 +1,45 @@
-# Find The Path - Generator Łamigłówek dla Amazon KDP
+# Find The Path - Puzzle Generator for Amazon KDP
 
-**Find The Path** to narzędzie oparte o Node.js służące do szybkiego i seryjnego generowania popularnych łamigłówek typu "znajdź ukrytą drogę" dla dzieci. Narzędzie zostało stworzone m.in. z myślą o autorach książek typu Low/Medium Content platformy Amazon KDP. Skrypt pozwala wygenerować dziesiątki zagadek naraz do postaci gotowych do druku plików PDF.
+**Find The Path** is a Node.js-based tool designed for fast, batch generation of popular "find the hidden path" puzzles for children. This tool was created with Low/Medium Content book authors for the Amazon KDP platform in mind. The script allows you to generate dozens of puzzles at once into print-ready PDF files.
 
-## 🚀 Możliwości
-* Automatyczne generowanie unikalnych łamigłówek, w których gracz podąża po określonej ścieżce kierunkowej na zamkniętej siatce.
-* Regulowany poziom trudności: zmiana wielkości siatki (np. 4x4, 5x7) oraz zmiana liczby kroków (np. 10 ruchów).
-* Generowanie gotowych rozwiązań (strony zagadki z ukrytym i ujawnionym polem końcowym).
-* Wysoka jakość i elastyczność - generowanie z HTML/SVG do formatu PDF zapewnia zachowanie ostrości grafiki.
+## 🚀 Features
+* Automatic generation of unique puzzles where the player follows a specific directional path on a closed grid.
+* Adjustable difficulty levels: change the grid size (e.g., 4x4, 5x7) and the number of steps (e.g., 10 moves).
+* Generation of ready-made solutions (puzzle pages with the final square hidden and revealed).
+* High quality and flexibility - generating from HTML/SVG to PDF ensures crisp graphics.
 
-## ⚙️ Wymagania i Instalacja
-Do poprawnego działania skryptu wymagany jest **Node.js** oraz menedżer pakietów **npm**.
+## ⚙️ Requirements and Installation
+To run the script correctly, **Node.js** and the **npm** package manager are required.
 
-1. Pobierz lub sklonuj repozytorium do wybranego folderu.
-2. Otwórz terminal / wiersz poleceń i w głównym folderze wpisz:
+1. Download or clone the repository to your chosen folder.
+2. Open a terminal / command prompt and in the main folder, type:
    ```bash
    npm install
    ```
-3. Przed pierwszym użyciem warto upewnić się, że pobrana jest zintegrowana przeglądarka dla biblioteki Puppeteer (odpowiadająca za renderowanie PDFów):
+3. Before the first use, it's worth making sure the integrated browser for the Puppeteer library (responsible for rendering PDFs) is downloaded:
    ```bash
    npx puppeteer browsers install chrome
    ```
 
-## 🎮 Jak używać generatora?
-1. Otwórz plik `find_the_path.js`.
-2. Zjedź na sam dół do wywołania głównej funkcji i dostosuj parametry pod swoje preferencje:
+## 🎮 How to use the generator?
+1. Open the `find_the_path.js` file.
+2. Scroll to the very bottom to the main function call and adjust the parameters to your preferences:
    ```javascript
-   const numQuizzes = 20;   // Liczba łamigłówek do wygenerowania
-   const numMoves = 10;     // Liczba kroków (poziom trudności)
-   const gridRows = 5;      // Liczba wierszy (wysokość planszy)
-   const gridCols = 7;      // Liczba kolumn (szerokość planszy)
+   const numQuizzes = 20;   // Number of puzzles to generate
+   const numMoves = 10;     // Number of steps (difficulty level)
+   const gridRows = 5;      // Number of rows (board height)
+   const gridCols = 7;      // Number of columns (board width)
    ```
-3. Otwórz konsolę w katalogu głównym i uruchom:
+3. Open the console in the root directory and run:
    ```bash
    node find_the_path.js
    ```
-4. Wygenerowane łamigłówki (zarówno same zagadki jak i materiały z odpowiedziami) pojawią się w folderze `/quizzes/` odpowiednio poukładane według rozdzielczości siatki i ilości ruchów.
+4. The generated puzzles (both the puzzles themselves and the answer materials) will appear in the `/quizzes/` folder, neatly organized by grid resolution and the number of moves.
 
-## 📁 Zawartość paczki
-- `find_the_path.js` - główny silnik i generator logiki.
-- `quiz-template.html` - szablon szkieletu HTML renderowanego przed zapisem do PDF.
-- `package.json` - metadane projektu oraz lista zależności.
+## 📁 Package Contents
+- `find_the_path.js` - the main engine and logic generator.
+- `quiz-template.html` - the HTML skeleton template rendered before saving to PDF.
+- `package.json` - project metadata and dependencies list.
 
-## 📝 Uwagi
-Katalog wyjściowy z nagenerowanymi quizami `quizzes` oraz katalog paczek `node_modules` są z założenia wykluczone przez system kontroli wersji (`.gitignore`).
+## 📝 Notes
+The output directory with the generated quizzes `quizzes` and the package directory `node_modules` are excluded by the version control system by design (`.gitignore`).
